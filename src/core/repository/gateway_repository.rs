@@ -65,7 +65,7 @@ mod test {
     use crate::{
         config::database::get_connection,
         core::{
-            gateway::{GatewayMap, stripe::StripeGateway},
+            gateway::{GatewayMap, circuit_breaker::CircuitBreaker, stripe::StripeGateway},
             repository::orm::read_main_gateway,
             usecase::driven::gateway::GatewayAPI,
         },
@@ -76,6 +76,7 @@ mod test {
         let conn = get_connection().await;
         let mut gm = GatewayMap {
             stripe: StripeGateway::new(),
+            stripe_circuit_breaker: CircuitBreaker::new("stripe"),
         };
         let gateway = read_main_gateway(&conn)
             .await

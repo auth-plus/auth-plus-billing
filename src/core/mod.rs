@@ -32,7 +32,8 @@ pub async fn get_core() -> Core {
 
     // gateways
     let stripe = gateway::stripe::StripeGateway::new();
-    let gateway_map = GatewayMap { stripe };
+    let stripe_circuit_breaker = gateway::circuit_breaker::CircuitBreaker::new("stripe");
+    let gateway_map = GatewayMap { stripe, stripe_circuit_breaker };
 
     // repositories
     let charge_repository = repository::charge_repository::ChargeRepository::new(conn.clone());
